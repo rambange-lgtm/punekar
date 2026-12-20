@@ -1,0 +1,24 @@
+pipeline {
+    agent any
+    tools {
+        maven 'maven3.9.16'
+        jdk 'java17'
+    }
+    stages {
+        stage ('checkout') {
+            steps {
+                git branch: 'shared1', url: 'https://github.com/rambange-lgtm/punekar.git'
+            }
+        }
+        stage ('Build') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+        stage ('post-build') {
+            steps {
+                echo "Build completed successfully"
+            }
+        }
+    }
+}
