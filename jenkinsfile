@@ -1,0 +1,27 @@
+@Library('my-shared-lib') _
+
+pipeline {
+    agent any
+    tools {
+        maven 'Maven 3.9.16'  // Use the Maven tool installed earlier
+        jdk 'Java17'        // Use JDK 17
+    }
+    stages {
+        stage ('Checkout') {
+            steps {
+                // Checkout the project from the 'project-1' branch in your GitHub repository
+                git branch: 'shared3', url: 'https://github.com/rambange-lgtm/punekar.git'
+            }
+        }
+        stage ('Build') {
+            steps {
+                mavenBuild()
+            }
+        }
+        stage ('Post-Build') {
+            steps {
+                echo "Build completed successfully."
+            }
+        }
+    }
+}
