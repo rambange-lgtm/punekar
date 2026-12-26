@@ -14,7 +14,7 @@ pipeline {
         }
         stage ('Build') {
             steps {
-                script { ( mavenBuild() }
+                mavenBuild()
             }
         }
         stage ('Post-Build') {
