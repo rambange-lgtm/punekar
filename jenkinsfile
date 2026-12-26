@@ -13,7 +13,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git branch: 'shared',
+                git branch: 'shared3',
                     url: 'https://github.com/rambange-lgtm/punekar.git'
             }
         }
