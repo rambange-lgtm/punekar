@@ -1,25 +1,34 @@
+
 @Library('my-shared-lib') _
 
 pipeline {
     agent any
+
     tools {
-        maven 'Maven 3.9.16'  
-        jdk 'Java17'
+        maven 'Maven 3.9.16'
+        jdk 'java17'
     }
+
     stages {
-        stage ('Checkout') {
+
+        stage('Checkout') {
             steps {
-                git branch: 'shared', url: 'https://github.com/rambange-lgtm/punekar.git'
+                git branch: 'main',
+                    url: 'https://github.com/rambange-lgtm/punekar.git'
             }
         }
-        stage ('Build') {
+
+        stage('Build') {
             steps {
-                mavenBuild()
+                script {
+                    mavenBuild()
+                }
             }
         }
-        stage ('Post-Build') {
+
+        stage('Post-Build') {
             steps {
-                echo "Build completed successfully."
+                echo 'Build completed successfully.'
             }
         }
     }
