@@ -7,18 +7,18 @@ pipeline {
         jdk 'Java17'
     }
     stages {
-        stage('Checkout') {
+        stage ('Checkout') {
             steps {
-                // Checkout the project from the 'project-1' branch in your GitHub repository
+                // Checkout the project from the 'shared' branch in your GitHub repository
                 git branch: 'shared', url: 'https://github.com/rambange-lgtm/punekar.git'
             }
         }
-        stage('Build') {
+        stage ('Build') {
             steps {
                 mavenBuild()  //calling shared library function
             }
         }
-        stage('Post-Build') {
+        stage ('Post-Build') {
             steps {
                 echo "Build completed successfully."
             }
