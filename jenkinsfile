@@ -15,7 +15,9 @@ pipeline {
         }
         stage ('Build') {
             steps {
-                mavenBuild()  //calling shared library function
+                script (
+                    mavenBuild()  //calling shared library function
+                }
             }
         }
         stage ('Post-Build') {
